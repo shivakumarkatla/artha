@@ -2,7 +2,11 @@
 
 A standalone, local-first personal finance dashboard for everyday spending and independent business income. Built with React 18, TypeScript, Vite, Tailwind CSS, Recharts, Lucide React, and Dexie/IndexedDB.
 
-## Start
+**Live app:** https://artha-orpin.vercel.app/
+
+Your data stays in your own browser. Nothing is sent to a server, so the live link is safe to try. Export a JSON backup if you want to keep what you enter.
+
+## Run locally
 
 Install Node.js 20.19+ or 22+, then run:
 
@@ -21,7 +25,20 @@ npm run preview
 npm test
 ```
 
-Deploy the generated `dist/` folder to Cloudflare Pages or Vercel. Build command: `npm run build`; output directory: `dist`.
+## Deployment
+
+The app is deployed on [Vercel](https://vercel.com) at https://artha-orpin.vercel.app/. Each push to `main` triggers a new production deploy.
+
+Vercel settings (detected automatically for Vite):
+
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Framework preset | Vite            |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
+| Node.js version  | 20.x or 22.x    |
+
+Because it is a fully static site with no backend or environment variables, it also deploys as-is to Cloudflare Pages, Netlify, or GitHub Pages.
 
 ## Quick usage
 
