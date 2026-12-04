@@ -1,0 +1,1 @@
+/** @type {import('tailwindcss').Config} */export default {darkMode:'class',content:['./index.html','./src/**/*.{ts,tsx}'],theme:{extend:{fontFamily:{sans:['Inter','ui-sans-serif','system-ui'],mono:['ui-monospace','SFMono-Regular','monospace']},colors:{ink:'#18181b',teal:{500:'#0d9488',600:'#0f766e'}}}},plugins:[]};

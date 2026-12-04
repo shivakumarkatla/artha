@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #18181b;
+}
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  background: #09090b;
+  color: #f4f4f5;
+}
+h1,
+h2,
+h3 {
+  font-family: Manrope, system-ui, sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* In the components layer so utility classes (hidden, lg:hidden, colours) can override them. */
+@layer components {
+  .panel {
+    @apply bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl;
+  }
+  .field {
+    @apply w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-teal-700 text-white hover:bg-teal-800;
+  }
+  .btn-outline {
+    @apply btn border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800;
+  }
+  .muted {
+    @apply text-zinc-500 dark:text-zinc-400;
+  }
+  .number {
+    @apply font-mono tabular-nums tracking-tight;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[.13em] text-zinc-500 dark:text-zinc-400;
+  }
+  .section-title {
+    @apply text-lg font-extrabold tracking-tight;
+  }
+}
+.dark .panel {
+  background: #121214;
+}
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  background: #18181b !important;
+  color: white !important;
+  border: 0 !important;
+}
+.recharts-tooltip-label {
+  color: #d4d4d8 !important;
+}
+input[type='checkbox'] {
+  accent-color: #0f766e;
+}
+/* Sideways-scrolling rows (e.g. filter chips) on touch screens: keep scrolling, hide the bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
